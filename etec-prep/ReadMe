@@ -1,0 +1,55 @@
+# Rumo à Etec: site de preparação para o vestibulinho da Etec
+
+Projeto escolar em grupo: Felipe Costa, Filipe Tomaz, João Vitor Lopes e Victor Camargo.
+
+## 1. Sobre o projeto
+O vestibulinho da Etec acontece todo ano e cobra o conteúdo de todo o ensino fundamental. Este site ajuda quem vai prestar a prova reunindo provas de anos anteriores e a ajuda de estudantes que já passaram por ela.
+
+### Funcionalidades
+- **Provas e gabaritos** do 1º semestre (2025 e 2026), em PDF
+- **Comentários** em cada prova: qualquer pessoa comenta, sem precisar de login
+- **Perguntas e respostas** com filtro por matéria: qualquer pessoa pergunta, sem login
+- **Login da equipe (veterano):** responde às perguntas, cadastra novas provas e gabaritos, remove conteúdo indevido e troca a senha
+
+### Tecnologias
+PHP 8, MySQL (via PDO), HTML e CSS. Servidor local: XAMPP.
+
+## 2. Como rodar (XAMPP no Windows)
+1. Instale o XAMPP e inicie **Apache** e **MySQL** no painel.
+2. Copie a pasta `etec-prep` para `C:\xampp\htdocs\`.
+3. Abra `http://localhost/phpmyadmin`, vá em **Importar** e escolha o arquivo `database.sql`.
+   Se já existir um banco `etec_prep` antigo, apague-o antes.
+4. Se o MySQL tiver senha, ajuste `DB_PASS` em `config.php`. Se a pasta tiver outro nome, ajuste `BASE_URL`.
+5. Acesse `http://localhost/etec-prep/`.
+
+## 3. Login para a apresentação
+- **ID de acesso:** `admin`
+- **Senha:** `12345`
+
+Senha simples apenas para a demonstração. Em uso real, deve ser trocada pelo menu **Trocar senha**.
+
+## 4. Estrutura do projeto
+```
+etec-prep/
+├── config.php           configurações do banco e da URL base
+├── database.sql         tabelas, login, provas e perguntas de exemplo
+├── index.php            página inicial
+├── provas.php           lista de provas e gabaritos
+├── prova.php            uma prova + comentários
+├── perguntas.php        perguntas e respostas (filtro por matéria)
+├── pergunta.php         uma pergunta + respostas
+├── login.php / sair.php
+├── admin/provas.php     cadastrar e remover provas
+├── admin/trocar-senha.php
+├── includes/            conexão com o banco, funções, cabeçalho e rodapé
+├── css/style.css
+└── uploads/             PDFs das provas e gabaritos
+```
+
+### Segurança
+Consultas com PDO e parâmetros (contra SQL injection), saída com `htmlspecialchars` (contra XSS), token CSRF nos formulários, senha com hash e upload restrito a PDF.
+
+## 5. Uso de inteligência artificial
+Neste trabalho usamos o assistente de IA **Claude (Anthropic)** como ferramenta de apoio ao desenvolvimento. Abaixo está a divisão entre o que a ferramenta fez e o que foi feito pelo grupo.
+
+O desenvolvimento do projeto dividiu as responsabilidades entre o grupo e a inteligência artificial ao longo de seis etapas principais. Na fase de ideia e planejamento, a IA não teve participação; o grupo definiu integralmente o tema, a justificativa, a descrição, as funcionalidades no documento do projeto e as referências visuais. Já na etapa de código (PHP, SQL e CSS), o grupo escreveu a programação e utilizou a IA para testar e identificar erros, ficando também responsável pela análise, pelos testes finais e pela adaptação do sistema ao que se desejava mostrar.
